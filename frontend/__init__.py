@@ -1,0 +1,1 @@
+"""DocuMind Streamlit frontend package."""

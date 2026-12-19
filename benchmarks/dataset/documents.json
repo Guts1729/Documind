@@ -1,0 +1,899 @@
+{
+  "documents": [
+    {
+      "document_id": "doc-01",
+      "file_name": "hnsw_indexing.pdf",
+      "title": "Hierarchical Navigable Small World (HNSW) Vector Indexing",
+      "topic": "Vector Search",
+      "passages": [
+        {
+          "passage_id": "hnsw_indexing.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Hierarchical Navigable Small World (HNSW) is an approximate nearest-neighbor graph index that organizes high-dimensional vectors across stacked proximity layers for sublinear similarity lookup. The upper layers hold sparse long-range links that steer greedy traversal quickly toward the query neighborhood, while layer zero stores the complete dense corpus."
+        },
+        {
+          "passage_id": "hnsw_indexing.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Production HNSW deployments typically tune three build-time and search-time constants: M controls the maximum bi-directional edges per node with a baseline default of M=16, efConstruction sets the dynamic candidate queue width during insertion to 200 neighbors, and efSearch controls query-time beam exploration starting at 64 entries."
+        },
+        {
+          "passage_id": "hnsw_indexing.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "explanation",
+          "text": "During multi-layer graph search, traversal begins at a fixed entry vertex on the top sparse level and advances greedily to whichever adjacent node reduces cosine or Euclidean distance to the target vector. Once a local minimum is reached on that tier, execution descends directly to the identical node one tier below and repeats local expansion until layer zero produces the final beam of candidate neighbors."
+        },
+        {
+          "passage_id": "hnsw_indexing.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "distractor",
+          "text": "Incident summary INV-412: The telemetry dashboard flagged HNSW index ingestion latency on shard B at 02:14 UTC. Re-running the HNSW compaction audit showed HNSW background snapshots overlapped with HNSW backup windows, and moving backups to 04:00 UTC restored nominal tail latency across all clusters."
+        },
+        {
+          "passage_id": "hnsw_indexing.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "conceptual",
+          "text": "Because every inserted embedding keeps explicit neighbor lists in RAM without clustering centroids first, memory footprint scales roughly linearly with edge degree and vector width. When deletion bursts leave tombstones inside dense neighborhoods, periodic graph repair restores reachability without rebuilding the full structure."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-02",
+      "file_name": "ivf_quantization.pdf",
+      "title": "Inverted File Index and Product Quantization",
+      "topic": "Vector Search",
+      "passages": [
+        {
+          "passage_id": "ivf_quantization.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Inverted File Index (IVF) refers to a partition-based vector organization strategy that runs k-means clustering across embeddings to group similar vectors into coarse Voronoi cells prior to search. At query time, only the buckets closest to the query centroid are scanned instead of computing exhaustive inner products."
+        },
+        {
+          "passage_id": "ivf_quantization.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "definition",
+          "text": "Product Quantization (PQ) is a lossy vector compression technique that slices each D-dimensional embedding into m equal sub-vectors and encodes every slice using its nearest centroid ID from a small sub-codebook. Storing compact byte codes instead of 32-bit floats shrinks RAM requirements dramatically at large scale."
+        },
+        {
+          "passage_id": "ivf_quantization.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "numerical",
+          "text": "On a one-million vector benchmark, configuring IVF with nlist=4096 Voronoi cells and scanning nprobe=32 partitions at query time reduces candidate comparisons to less than 0.8 percent of the corpus while maintaining 96.4 percent recall relative to an exact IndexFlatIP scan."
+        },
+        {
+          "passage_id": "ivf_quantization.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "When shrinking memory footprints for million-scale dense retrieval on modest servers, splitting coordinates into discrete lookup tables trades exact geometric precision for compact byte representations. Asymmetric distance computation evaluates queries at full floating-point resolution against quantized database codes."
+        },
+        {
+          "passage_id": "ivf_quantization.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Release schedule review: PQ deployment checks were listed in Tuesday change control alongside IVF disk quota alerts. Operators confirmed nprobe dashboards displayed green metrics after the overnight batch job completed."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-03",
+      "file_name": "raft_consensus.pdf",
+      "title": "Raft Distributed Consensus and Leader Leases",
+      "topic": "Distributed Systems",
+      "passages": [
+        {
+          "passage_id": "raft_consensus.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Raft consensus is a fault-tolerant state-machine replication protocol structured around explicit leader election, replicated log append entries, and strict majority quorum commitment. Only nodes whose log contains all committed entries may win election in a new logical term."
+        },
+        {
+          "passage_id": "raft_consensus.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Standard Raft clusters separate election timers from heartbeats by sampling randomized election timeouts between 150 ms and 300 ms while dispatching leader AppendEntries heartbeats every 50 ms so followers do not trigger spurious split votes."
+        },
+        {
+          "passage_id": "raft_consensus.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "terminology",
+          "text": "If a partitioned node attempts to serve linearizable reads after failing to renew heartbeat acknowledgments from a quorum within its bounded clock drift interval, the storage node must reject the call with error code ERR_QUORUM_STALE and redirect callers to discover the current term leader."
+        },
+        {
+          "passage_id": "raft_consensus.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "Linearizable read optimization via ReadIndex avoids appending dummy log entries for every query by recording the leader commit index and exchanging one round of lightweight heartbeats with followers. Only after confirming a majority still recognizes its authority in the active term does the node apply the local state machine up to that commit barrier and return the response."
+        },
+        {
+          "passage_id": "raft_consensus.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Rack outage report: Raft telemetry alarms fired on cluster north-3 during firmware patching. Several Raft status counters reset while the Raft upgrade script rotated control-plane processes across three racks."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-04",
+      "file_name": "wal_durability.pdf",
+      "title": "Write-Ahead Logging and Crash Recovery",
+      "topic": "Storage Engines",
+      "passages": [
+        {
+          "passage_id": "wal_durability.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Write-Ahead Logging (WAL) denotes a durability protocol in transactional databases where every modification record is appended sequentially to stable log storage and flushed before the corresponding dirty data page or index entry reaches disk."
+        },
+        {
+          "passage_id": "wal_durability.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Group commit amortizes expensive storage flushes by coalescing concurrent transaction log records for up to 4 ms or until the buffered batch reaches 64 KiB before issuing a single OS fsync syscall for the entire group."
+        },
+        {
+          "passage_id": "wal_durability.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "explanation",
+          "text": "Following an unexpected power loss, database startup scans backward from the tail to locate the most recent checkpoint record, replays committed log frames forward in monotonic LSN order to reconstruct in-memory page state, and discards uncommitted partial frames whose CRC32C checksum fails verification."
+        },
+        {
+          "passage_id": "wal_durability.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Persisting every individual client update synchronously creates severe hardware disk bottlenecks, whereas bundling small sequential appends into unified sync barriers preserves crash guarantees while dramatically raising write throughput."
+        },
+        {
+          "passage_id": "wal_durability.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Storage checklist note: WAL rotation scripts run hourly on standby replicas. Confirm WAL directory disk utilization remains below 80 percent before scheduling large archive snapshots."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-05",
+      "file_name": "token_bucket_ratelimit.pdf",
+      "title": "API Rate Limiting with Token Bucket Shapers",
+      "topic": "API Gateway",
+      "passages": [
+        {
+          "passage_id": "token_bucket_ratelimit.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Token Bucket rate limiting is an admission-control algorithm in which tokens accumulate at a steady sustained rate up to a configured burst ceiling, and each incoming request consumes one or more tokens before forwarding."
+        },
+        {
+          "passage_id": "token_bucket_ratelimit.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Edge gateway tier Gold configures a bucket burst capacity of 250 tokens with a constant refill rate of 40 tokens per second, allowing short traffic spikes without starving steady interactive clients."
+        },
+        {
+          "passage_id": "token_bucket_ratelimit.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "terminology",
+          "text": "When remaining bucket balance falls below request cost, edge proxies must return HTTP status 429 Too Many Requests accompanied by exact response headers X-RateLimit-Remaining: 0 and Retry-After formatted in whole integer seconds."
+        },
+        {
+          "passage_id": "token_bucket_ratelimit.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Unlike strict fixed-window counters that allow double bursts across boundary ticks, replenishing credits smoothly over continuous elapsed time prevents synchronized traffic spikes from overwhelming downstream origin pools."
+        },
+        {
+          "passage_id": "token_bucket_ratelimit.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Support FAQ snippet: Rate limit logs show occasional HTTP 429 bursts during synthetic load tests. Contact platform ops if dashboard charts stall after enabling token-level metrics."
+        },
+        {
+          "passage_id": "token_bucket_ratelimit.pdf:3:2",
+          "page_number": 3,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "In distributed multi-replica gateways backed by local state, shard-local token buckets avoid cross-region Redis round trips by partitioning effective cluster quota proportionally across healthy ingress workers using consistent hash weights."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-06",
+      "file_name": "circuit_breaker.pdf",
+      "title": "Resilient Service Calls via Circuit Breakers",
+      "topic": "API Gateway",
+      "passages": [
+        {
+          "passage_id": "circuit_breaker.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "A Circuit Breaker is a stability state machine with CLOSED, OPEN, and HALF_OPEN states that monitors outbound dependency failures and fails fast immediately when an upstream service becomes degraded."
+        },
+        {
+          "passage_id": "circuit_breaker.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Standard gateway policy trips the breaker into OPEN state after 5 consecutive upstream 5xx failures or timeouts within 10 seconds, enforces a 30 second isolation cooldown, and permits 3 probe requests during HALF_OPEN verification."
+        },
+        {
+          "passage_id": "circuit_breaker.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "conceptual",
+          "text": "Halting outbound network calls to a struggling dependency stops caller worker threads from piling up on stalled sockets, giving overloaded downstream pools breathing room to drain queues and recover cleanly without triggering cascading outages across upstream services."
+        },
+        {
+          "passage_id": "circuit_breaker.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "While in HALF_OPEN mode, a dedicated atomic gate restricts concurrent recovery probes so thundering herds cannot stampede a freshly restarted backend; only if every canary probe succeeds does the state transition back to normal CLOSED routing."
+        },
+        {
+          "passage_id": "circuit_breaker.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Alert panel changelog: Circuit breaker counters were renamed from cb_open_total to gateway_breaker_state_events in release 2.4 to standardize metric naming."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-07",
+      "file_name": "oidc_pkce.pdf",
+      "title": "OAuth 2.1 Authorization Code Flow with PKCE",
+      "topic": "Security",
+      "passages": [
+        {
+          "passage_id": "oidc_pkce.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Proof Key for Code Exchange (PKCE) is an OAuth security extension that binds an authorization code request to a dynamic client-generated cryptographic verifier so intercepted codes cannot be exchanged by attackers."
+        },
+        {
+          "passage_id": "oidc_pkce.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "terminology",
+          "text": "Clients must transmit code_challenge_method=S256 alongside code_challenge computed as BASE64URL(SHA256(ASCII(code_verifier))), and plain method fallbacks are strictly prohibited under OAuth 2.1 profiles."
+        },
+        {
+          "passage_id": "oidc_pkce.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "numerical",
+          "text": "Per specification RFC 7636, the random high-entropy code_verifier string must measure between 43 and 128 characters drawn exclusively from unreserved URI characters A-Z, a-z, 0-9, hyphen, period, underscore, and tilde."
+        },
+        {
+          "passage_id": "oidc_pkce.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Native mobile and single-page browser applications cannot safeguard static confidential credentials inside shipped binaries or client JavaScript bundles; per-session ephemeral proof tokens protect login handoffs even when custom URL schemes are hijacked on a device."
+        },
+        {
+          "passage_id": "oidc_pkce.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Audit summary: PKCE compliance tests passed during Q3 identity verification checks. Verify redirect URIs are registered verbatim before enabling PKCE flags in staging."
+        },
+        {
+          "passage_id": "oidc_pkce.pdf:3:2",
+          "page_number": 3,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "When the authorization server receives the /token exchange call, it hashes the supplied code_verifier with SHA-256 and compares it in constant time against the stored code_challenge attached to the one-time authorization code before issuing access and ID tokens."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-08",
+      "file_name": "mtls_zero_trust.pdf",
+      "title": "Mutual TLS Workload Identity Architecture",
+      "topic": "Security",
+      "passages": [
+        {
+          "passage_id": "mtls_zero_trust.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Mutual TLS (mTLS) refers to bidirectional cryptographic transport authentication where both the server and the calling client present and verify X.509 certificates during the TLS handshake before exchanging application data."
+        },
+        {
+          "passage_id": "mtls_zero_trust.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "terminology",
+          "text": "Service proxies authorize peers strictly by matching the SPIFFE URI inside the certificate Subject Alternative Name (SAN) extension against policy ACLs rather than trusting mutable source IP addresses or plaintext bearer headers."
+        },
+        {
+          "passage_id": "mtls_zero_trust.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "numerical",
+          "text": "Short-lived leaf certificates in the zero-trust mesh expire after 24 hours and rotate automatically every 12 hours via local SDS gRPC streams without dropping active TCP connections."
+        },
+        {
+          "passage_id": "mtls_zero_trust.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Treating internal cluster networks as untrusted removes implicit perimeter privilege so compromised neighboring containers cannot spoof service identity or eavesdrop laterally on backend RPC calls."
+        },
+        {
+          "passage_id": "mtls_zero_trust.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Operations calendar: mTLS root bundle renewal reminder sent to infrastructure leads. Check mTLS handshake error rates in Grafana after rotating staging mesh certs."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-09",
+      "file_name": "otel_tracing.pdf",
+      "title": "OpenTelemetry Distributed Tracing Specification",
+      "topic": "Observability",
+      "passages": [
+        {
+          "passage_id": "otel_tracing.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "terminology",
+          "text": "Cross-service context propagation relies on the W3C traceparent HTTP header structured as version-trace_id-parent_id-trace_flags, such as 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01, enabling downstream spans to attach cleanly under one root trace."
+        },
+        {
+          "passage_id": "otel_tracing.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Gateway ingress collectors apply ParentBased TraceIDRatioBased head sampling at 0.05 (5 percent of root requests) while preserving sampled flag inheritance across downstream microservices."
+        },
+        {
+          "passage_id": "otel_tracing.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "explanation",
+          "text": "Tail-based sampling buffers completed spans inside stateful collector tiers for up to 30 seconds before deciding retention, allowing the pipeline to retain 100 percent of failed HTTP 5xx requests or slow outliers above the latency SLO while discarding routine healthy traces."
+        },
+        {
+          "passage_id": "otel_tracing.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "definition",
+          "text": "A Span is the fundamental timed unit of work in distributed tracing, capturing operation name, start timestamp, duration, parent span reference, structured attributes, and status events across a process boundary."
+        },
+        {
+          "passage_id": "otel_tracing.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Pipeline upgrade note: traceparent dashboards moved to observability-v2. Confirm OpenTelemetry agent memory limits remain below 512 MiB during peak load."
+        },
+        {
+          "passage_id": "otel_tracing.pdf:3:2",
+          "page_number": 3,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Stitching asynchronous microservices together without centralized clocks lets engineers pinpoint exactly which database query or serialization step inflated end-to-end user tail latency across ten network hops."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-10",
+      "file_name": "prometheus_histograms.pdf",
+      "title": "Native Histograms and SLO Latency Aggregation",
+      "topic": "Observability",
+      "passages": [
+        {
+          "passage_id": "prometheus_histograms.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Native Histograms in Prometheus are sparse exponential-bucket metric structures that eliminate static pre-declared upper-bound labels and preserve bounded relative error across wide dynamic latency ranges."
+        },
+        {
+          "passage_id": "prometheus_histograms.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Default native histogram instrumentation limits bucket cardinality per time series via native_histogram_max_buckets=160 and automatically widens exponential scale when observations exceed bucket capacity."
+        },
+        {
+          "passage_id": "prometheus_histograms.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "explanation",
+          "text": "Unlike client-side Summary percentiles that cannot be merged mathematically across pods, summing cumulative or exponential histogram buckets across replicas allows accurate server-side cluster-wide p95 and p99 quantile estimation."
+        },
+        {
+          "passage_id": "prometheus_histograms.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Combining request duration distributions from dozens of independent containers without double counting extremes requires additive bucket counts rather than averaging isolated per-instance percentiles."
+        },
+        {
+          "passage_id": "prometheus_histograms.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Grafana alert review: Histogram panels showed missing intervals during scrape timeout maintenance. Check prometheus.yml scrape_interval alignment."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-11",
+      "file_name": "mvcc_isolation.pdf",
+      "title": "Multi-Version Concurrency Control and Write Skew",
+      "topic": "Storage Engines",
+      "passages": [
+        {
+          "passage_id": "mvcc_isolation.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Multi-Version Concurrency Control (MVCC) is a database concurrency mechanism that retains multiple timestamped tuple versions simultaneously so concurrent readers observe a consistent point-in-time snapshot without blocking writers."
+        },
+        {
+          "passage_id": "mvcc_isolation.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "Write skew anomaly occurs under Snapshot Isolation when two concurrent transactions read a shared invariant across overlapping rows, modify disjoint rows based on that stale snapshot, and commit cleanly while violating the global business rule—such as leaving zero on-call doctors on shift."
+        },
+        {
+          "passage_id": "mvcc_isolation.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "numerical",
+          "text": "PostgreSQL autovacuum reclaims obsolete MVCC row versions when dead tuple bloat exceeds autovacuum_vacuum_scale_factor=0.20 (20 percent of live table rows) plus the 50-row base threshold."
+        },
+        {
+          "passage_id": "mvcc_isolation.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Tracking transaction creation and expiration markers on row versions eliminates shared read locks entirely, preventing long analytical queries from stalling live operational updates."
+        },
+        {
+          "passage_id": "mvcc_isolation.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "terminology",
+          "text": "To prevent write skew anomalies without coarse table locks, Serializable Snapshot Isolation (SSI) tracks rw-antidependency conflict edges and aborts transactions with SQLSTATE 40001 serialization_failure."
+        },
+        {
+          "passage_id": "mvcc_isolation.pdf:3:2",
+          "page_number": 3,
+          "chunk_index": 2,
+          "role": "distractor",
+          "text": "DBA log entry: MVCC autovacuum workers processed table audit_events on Friday evening. Monitor MVCC transaction ID age weekly."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-12",
+      "file_name": "lsm_compaction.pdf",
+      "title": "LSM-Tree Write Paths and Bloom Filters",
+      "topic": "Storage Engines",
+      "passages": [
+        {
+          "passage_id": "lsm_compaction.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "A Log-Structured Merge-tree (LSM) is a write-optimized storage architecture that buffers mutations in an ordered in-memory MemTable before flushing immutable sorted string tables (SSTables) sequentially to disk."
+        },
+        {
+          "passage_id": "lsm_compaction.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Per-SSTable Bloom filters sized at 9.6 bits per key achieve a 1 percent false-positive rate, skipping unnecessary random disk reads for over 99 percent of negative key lookups."
+        },
+        {
+          "passage_id": "lsm_compaction.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "explanation",
+          "text": "Leveled compaction maintains non-overlapping key ranges across sorted runs on levels L1 and below with a size multiplier of 10x between consecutive levels, keeping read amplification and space overhead tightly bounded at the expense of higher background write amplification."
+        },
+        {
+          "passage_id": "lsm_compaction.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Converting random record modifications into sequential append-only flushes maximizes SSD write bandwidth, though background merging threads must continuously reconcile superseded keys and deletion tombstones."
+        },
+        {
+          "passage_id": "lsm_compaction.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Maintenance bulletin: LSM compaction threads paused briefly during kernel snapshot verification. Check L0 file count dashboards for queue depth spikes."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-13",
+      "file_name": "bpe_tokenization.pdf",
+      "title": "Byte Pair Encoding Subword Tokenization",
+      "topic": "ML Systems",
+      "passages": [
+        {
+          "passage_id": "bpe_tokenization.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Byte Pair Encoding (BPE) is an iterative data-driven subword tokenization algorithm that greedily merges the most frequent adjacent symbol pairs into new vocabulary tokens until reaching a target vocabulary size."
+        },
+        {
+          "passage_id": "bpe_tokenization.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Classic byte-level BPE starts from 256 raw byte base symbols and learns merge rules up to 50257 total vocabulary tokens, guaranteeing zero out-of-vocabulary unknown tokens on arbitrary Unicode text."
+        },
+        {
+          "passage_id": "bpe_tokenization.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "conceptual",
+          "text": "Decomposing rare technical compound words into reusable prefixes, stems, and byte fragments lets language models represent unfamiliar neologisms cleanly without exploding embedding matrix memory."
+        },
+        {
+          "passage_id": "bpe_tokenization.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "At inference time, a BPE tokenizer splits input text using a pre-tokenization regex, looks up ordered merge priorities over adjacent character pairs, and applies the earliest learned merge rule iteratively until no further merge pairs remain in the vocabulary table."
+        },
+        {
+          "passage_id": "bpe_tokenization.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Training notes: BPE vocabulary files are serialized beside tokenizer.json checksums. Keep BPE merge tables frozen across fine-tuning runs."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-14",
+      "file_name": "lora_finetuning.pdf",
+      "title": "Low-Rank Adaptation for Efficient Fine-Tuning",
+      "topic": "ML Systems",
+      "passages": [
+        {
+          "passage_id": "lora_finetuning.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Low-Rank Adaptation (LoRA) is a parameter-efficient fine-tuning method that freezes pretrained weight matrices and injects trainable rank-decomposed update matrices A and B alongside target linear projections."
+        },
+        {
+          "passage_id": "lora_finetuning.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Recommended starter LoRA hyperparameters set adapter rank r=8, scaling factor lora_alpha=16, and lora_dropout=0.05 on attention query and value projections, training under 1 percent of base parameters."
+        },
+        {
+          "passage_id": "lora_finetuning.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "conceptual",
+          "text": "Freezing backbone weights keeps optimizer momentum states tiny so domain adaptation fits cleanly on single-GPU hardware, and adding the trained low-rank delta directly into frozen layers adds zero inference latency."
+        },
+        {
+          "passage_id": "lora_finetuning.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "During initialization, matrix A is drawn from a zero-mean Gaussian distribution while matrix B is initialized strictly to zeros so the initial adapter update BA equals zero and preserves pretrained behavior at step zero of training."
+        },
+        {
+          "passage_id": "lora_finetuning.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "terminology",
+          "text": "When merging trained weights back via PEFT merge_and_unload(), the final linear weight equals W0 + (lora_alpha / r) * (B @ A), stored as standard safetensors shards."
+        },
+        {
+          "passage_id": "lora_finetuning.pdf:3:2",
+          "page_number": 3,
+          "chunk_index": 2,
+          "role": "distractor",
+          "text": "Compute budget memo: LoRA checkpoints saved every 500 steps in S3. Tag LoRA experiments with model revision hashes."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-15",
+      "file_name": "bm25_okapi.pdf",
+      "title": "Okapi BM25 Lexical Scoring and Normalization",
+      "topic": "Information Retrieval",
+      "passages": [
+        {
+          "passage_id": "bm25_okapi.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Okapi BM25 is a probabilistic bag-of-words retrieval ranking function that scores documents using inverse document frequency weights combined with non-linear term-frequency saturation and document length normalization."
+        },
+        {
+          "passage_id": "bm25_okapi.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Typical BM25 tuning uses saturation parameter k1=1.5 to dampen repeated keyword spam and length normalization weight b=0.75, where b=0 disables document length penalties completely."
+        },
+        {
+          "passage_id": "bm25_okapi.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "explanation",
+          "text": "Unlike raw TF-IDF cosine similarity where linear term counts grow unbounded before L2 vector normalization, BM25 forces marginal term frequency gains to asymptote toward k1 + 1 so repeating one keyword ten times cannot dominate passages matching multiple distinct query terms."
+        },
+        {
+          "passage_id": "bm25_okapi.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Penalizing excessively verbose passages relative to the collection average length stops long boilerplate documents from crowding out concise exact answers."
+        },
+        {
+          "passage_id": "bm25_okapi.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "IR notes: BM25 corpus tokenization caches clear automatically upon collection deletion. Ensure BM25 parameters match benchmark manifests."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-16",
+      "file_name": "rrf_fusion.pdf",
+      "title": "Reciprocal Rank Fusion Across Heterogeneous Retrievers",
+      "topic": "Information Retrieval",
+      "passages": [
+        {
+          "passage_id": "rrf_fusion.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Reciprocal Rank Fusion (RRF) is a rank-aggregation technique that combines sorted candidate lists from disparate retrievers via the score sum of 1 / (k + rank) without normalizing incompatible raw similarity scales."
+        },
+        {
+          "passage_id": "rrf_fusion.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "numerical",
+          "text": "Using smoothing constant k=60 yields a top-rank contribution of 1/61 (about 0.0164) and smoothly dampens rank discrepancies between dense vector cosine similarities and unbounded BM25 scores."
+        },
+        {
+          "passage_id": "rrf_fusion.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "explanation",
+          "text": "Documents surfacing near the top of both semantic and lexical rankings accumulate two reciprocal contributions and rise above candidates appearing in only one retriever, while strong top-ranked single-list exact matches still remain competitive when k is moderate."
+        },
+        {
+          "passage_id": "rrf_fusion.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Merging dense neural search with sparse keyword retrieval via ordinal position alone avoids brittle min-max calibration thresholds across changing document collections."
+        },
+        {
+          "passage_id": "rrf_fusion.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Sprint update: RRF configuration RRF_K=60 passed regression gates. Keep RRF deterministic tie-breaking aligned across worker versions."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-17",
+      "file_name": "tls_session_tickets.pdf",
+      "title": "TLS 1.3 Session Resumption and Zero-RTT Replay Safety",
+      "topic": "Security",
+      "passages": [
+        {
+          "passage_id": "tls_session_tickets.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Pre-Shared Key (PSK) resumption in TLS 1.3 denotes session re-establishment using symmetric ticket state issued during an earlier full handshake, reducing round trips for returning clients."
+        },
+        {
+          "passage_id": "tls_session_tickets.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "Although 0-RTT early data lets a client send application bytes on its very first packet alongside the ClientHello, those early frames lack forward secrecy protection against active replay attacks if a network intermediary duplicates the encrypted packet across edge pops."
+        },
+        {
+          "passage_id": "tls_session_tickets.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "numerical",
+          "text": "Edge TLS terminators rotate Session Ticket Encryption Keys (STEK) every 3600 seconds and reject resumption tickets older than ticket_lifetime_hint=7200 seconds."
+        },
+        {
+          "passage_id": "tls_session_tickets.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "terminology",
+          "text": "Gateways must restrict 0-RTT early data strictly to idempotent GET and HEAD routes and reject non-idempotent POST writes with HTTP status code 425 Too Early."
+        },
+        {
+          "passage_id": "tls_session_tickets.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "TLS ops note: Session ticket metrics dashboard migrated cleanly. Review PSK rotation logs every Tuesday."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-18",
+      "file_name": "grpc_backpressure.pdf",
+      "title": "gRPC HTTP/2 Flow Control and Backpressure",
+      "topic": "API Gateway",
+      "passages": [
+        {
+          "passage_id": "grpc_backpressure.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "numerical",
+          "text": "HTTP/2 transports enforce per-stream and connection-level credit budgets starting at SETTINGS_INITIAL_WINDOW_SIZE=65535 bytes and replenish receiver capacity incrementally via WINDOW_UPDATE control frames."
+        },
+        {
+          "passage_id": "grpc_backpressure.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "terminology",
+          "text": "When bounded worker queues fill up despite HTTP/2 window backpressure, gRPC handlers shed excess work early using canonical status RESOURCE_EXHAUSTED with exponential jitter retry metadata."
+        },
+        {
+          "passage_id": "grpc_backpressure.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "conceptual",
+          "text": "Even though HTTP/2 multiplexes dozens of logical RPC streams onto a single socket, packet loss at the underlying TCP byte layer still stalls every independent multiplexed call until retransmission completes."
+        },
+        {
+          "passage_id": "grpc_backpressure.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "definition",
+          "text": "Head-of-line blocking refers to a queuing bottleneck where one delayed packet or stalled message at the front of a shared transport pipe prevents subsequent independent packets behind it from being delivered upward."
+        },
+        {
+          "passage_id": "grpc_backpressure.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "RPC audit: WINDOW_UPDATE telemetry confirmed HTTP/2 connection pools remained stable under soak tests."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-19",
+      "file_name": "ebpf_observability.pdf",
+      "title": "Kernel Observability with eBPF Ring Buffers",
+      "topic": "Observability",
+      "passages": [
+        {
+          "passage_id": "ebpf_observability.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "Extended Berkeley Packet Filter (eBPF) is an in-kernel sandboxed bytecode runtime that attaches event-driven programs safely to OS tracepoints, kprobes, and network sockets without modifying kernel source or loading unstable modules."
+        },
+        {
+          "passage_id": "ebpf_observability.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "explanation",
+          "text": "Before attaching any probe, the Linux kernel static verifier walks all execution paths using abstract interpretation to guarantee bounded loops, valid pointer bounds, and absence of uninitialized stack reads so user probes can never panic the operating system."
+        },
+        {
+          "passage_id": "ebpf_observability.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "numerical",
+          "text": "Shared BPF_MAP_TYPE_RINGBUF collectors stream kernel syscall events into user space with under 1.5 percent CPU overhead at 100000 events per second while eliminating cross-core lock contention."
+        },
+        {
+          "passage_id": "ebpf_observability.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Intercepting socket reads and writes directly inside OS kernel space captures network latency and payload metadata across polyglot binaries without recompiling applications or adding language-specific SDK agents."
+        },
+        {
+          "passage_id": "ebpf_observability.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Kernel upgrade notes: eBPF verifier logs cleared after moving hosts to Linux 6.6 LTS. Confirm eBPF ringbuf memory caps in daemonset manifests."
+        }
+      ]
+    },
+    {
+      "document_id": "doc-20",
+      "file_name": "k8s_pdb_eviction.pdf",
+      "title": "Kubernetes Pod Disruption Budgets and Graceful Drains",
+      "topic": "Infrastructure",
+      "passages": [
+        {
+          "passage_id": "k8s_pdb_eviction.pdf:1:1",
+          "page_number": 1,
+          "chunk_index": 1,
+          "role": "definition",
+          "text": "A Pod Disruption Budget (PDB) is a Kubernetes availability policy resource that bounds how many replicas of a replicated workload may be taken down concurrently during voluntary maintenance operations such as node drains."
+        },
+        {
+          "passage_id": "k8s_pdb_eviction.pdf:1:2",
+          "page_number": 1,
+          "chunk_index": 2,
+          "role": "terminology",
+          "text": "When draining a node would drop ready pod count below spec.minAvailable or exceed spec.maxUnavailable, the Kubernetes Eviction subresource rejects the eviction POST with HTTP 429 TooManyRequests until replacement replicas pass readiness probes."
+        },
+        {
+          "passage_id": "k8s_pdb_eviction.pdf:2:1",
+          "page_number": 2,
+          "chunk_index": 1,
+          "role": "numerical",
+          "text": "Workload deployments specify terminationGracePeriodSeconds=45 combined with a preStop sleep hook of 5 seconds so kube-proxy removes terminated pod IPs from iptables endpoints before SIGTERM closes listening sockets."
+        },
+        {
+          "passage_id": "k8s_pdb_eviction.pdf:2:2",
+          "page_number": 2,
+          "chunk_index": 2,
+          "role": "conceptual",
+          "text": "Voluntary upgrade policies guard minimum healthy capacity during planned cluster maintenance, though they cannot block involuntary hardware failures or node OOM kills from taking pods offline unexpectedly."
+        },
+        {
+          "passage_id": "k8s_pdb_eviction.pdf:3:1",
+          "page_number": 3,
+          "chunk_index": 1,
+          "role": "distractor",
+          "text": "Cluster checklist: Review PDB definitions across namespace prod-api before scheduled kernel patching."
+        }
+      ]
+    }
+  ]
+}

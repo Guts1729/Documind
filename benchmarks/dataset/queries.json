@@ -1,0 +1,474 @@
+{
+  "queries": [
+    {
+      "query_id": "q-01",
+      "category": "technical_definition",
+      "query": "What is Hierarchical Navigable Small World (HNSW)?",
+      "relevant": [
+        {"document_id": "doc-01", "file": "hnsw_indexing.pdf", "page": 1, "passage_id": "hnsw_indexing.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-01", "file": "hnsw_indexing.pdf", "page": 2, "passage_id": "hnsw_indexing.pdf:2:1", "relevance": 1},
+        {"document_id": "doc-01", "file": "hnsw_indexing.pdf", "page": 2, "passage_id": "hnsw_indexing.pdf:2:2", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-02",
+      "category": "technical_definition",
+      "query": "Define Product Quantization (PQ).",
+      "relevant": [
+        {"document_id": "doc-02", "file": "ivf_quantization.pdf", "page": 1, "passage_id": "ivf_quantization.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-02", "file": "ivf_quantization.pdf", "page": 2, "passage_id": "ivf_quantization.pdf:2:2", "relevance": 1},
+        {"document_id": "doc-02", "file": "ivf_quantization.pdf", "page": 3, "passage_id": "ivf_quantization.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-03",
+      "category": "technical_definition",
+      "query": "What is Raft consensus?",
+      "relevant": [
+        {"document_id": "doc-03", "file": "raft_consensus.pdf", "page": 1, "passage_id": "raft_consensus.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-03", "file": "raft_consensus.pdf", "page": 3, "passage_id": "raft_consensus.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-04",
+      "category": "technical_definition",
+      "query": "What is a Circuit Breaker in service gateways?",
+      "relevant": [
+        {"document_id": "doc-06", "file": "circuit_breaker.pdf", "page": 1, "passage_id": "circuit_breaker.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-06", "file": "circuit_breaker.pdf", "page": 2, "passage_id": "circuit_breaker.pdf:2:1", "relevance": 1},
+        {"document_id": "doc-06", "file": "circuit_breaker.pdf", "page": 3, "passage_id": "circuit_breaker.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-05",
+      "category": "technical_definition",
+      "query": "Define Okapi BM25.",
+      "relevant": [
+        {"document_id": "doc-15", "file": "bm25_okapi.pdf", "page": 1, "passage_id": "bm25_okapi.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-15", "file": "bm25_okapi.pdf", "page": 2, "passage_id": "bm25_okapi.pdf:2:1", "relevance": 1},
+        {"document_id": "doc-15", "file": "bm25_okapi.pdf", "page": 3, "passage_id": "bm25_okapi.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-06",
+      "category": "technical_definition",
+      "query": "What is Head-of-line blocking?",
+      "relevant": [
+        {"document_id": "doc-18", "file": "grpc_backpressure.pdf", "page": 2, "passage_id": "grpc_backpressure.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-18", "file": "grpc_backpressure.pdf", "page": 2, "passage_id": "grpc_backpressure.pdf:2:1", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-07",
+      "category": "technical_definition",
+      "query": "What is Multi-Version Concurrency Control (MVCC)?",
+      "relevant": [
+        {"document_id": "doc-11", "file": "mvcc_isolation.pdf", "page": 1, "passage_id": "mvcc_isolation.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-11", "file": "mvcc_isolation.pdf", "page": 2, "passage_id": "mvcc_isolation.pdf:2:2", "relevance": 1},
+        {"document_id": "doc-11", "file": "mvcc_isolation.pdf", "page": 3, "passage_id": "mvcc_isolation.pdf:3:2", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-08",
+      "category": "acronym_expansion",
+      "query": "What does WAL stand for?",
+      "relevant": [
+        {"document_id": "doc-04", "file": "wal_durability.pdf", "page": 1, "passage_id": "wal_durability.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-04", "file": "wal_durability.pdf", "page": 3, "passage_id": "wal_durability.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-09",
+      "category": "acronym_expansion",
+      "query": "What does PKCE stand for?",
+      "relevant": [
+        {"document_id": "doc-07", "file": "oidc_pkce.pdf", "page": 1, "passage_id": "oidc_pkce.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-07", "file": "oidc_pkce.pdf", "page": 3, "passage_id": "oidc_pkce.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-10",
+      "category": "acronym_expansion",
+      "query": "What does mTLS stand for?",
+      "relevant": [
+        {"document_id": "doc-08", "file": "mtls_zero_trust.pdf", "page": 1, "passage_id": "mtls_zero_trust.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-08", "file": "mtls_zero_trust.pdf", "page": 3, "passage_id": "mtls_zero_trust.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-11",
+      "category": "acronym_expansion",
+      "query": "What does BPE stand for?",
+      "relevant": [
+        {"document_id": "doc-13", "file": "bpe_tokenization.pdf", "page": 1, "passage_id": "bpe_tokenization.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-13", "file": "bpe_tokenization.pdf", "page": 3, "passage_id": "bpe_tokenization.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-12",
+      "category": "acronym_expansion",
+      "query": "What does LoRA mean?",
+      "relevant": [
+        {"document_id": "doc-14", "file": "lora_finetuning.pdf", "page": 1, "passage_id": "lora_finetuning.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-14", "file": "lora_finetuning.pdf", "page": 3, "passage_id": "lora_finetuning.pdf:3:2", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-13",
+      "category": "acronym_expansion",
+      "query": "What does eBPF stand for?",
+      "relevant": [
+        {"document_id": "doc-19", "file": "ebpf_observability.pdf", "page": 1, "passage_id": "ebpf_observability.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-19", "file": "ebpf_observability.pdf", "page": 3, "passage_id": "ebpf_observability.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-14",
+      "category": "exact_terminology",
+      "query": "When does a Raft node return ERR_QUORUM_STALE?",
+      "relevant": [
+        {"document_id": "doc-03", "file": "raft_consensus.pdf", "page": 2, "passage_id": "raft_consensus.pdf:2:1", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-15",
+      "category": "exact_terminology",
+      "query": "How is code_challenge_method=S256 computed?",
+      "relevant": [
+        {"document_id": "doc-07", "file": "oidc_pkce.pdf", "page": 1, "passage_id": "oidc_pkce.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-07", "file": "oidc_pkce.pdf", "page": 3, "passage_id": "oidc_pkce.pdf:3:2", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-16",
+      "category": "exact_terminology",
+      "query": "What is the format of the W3C traceparent header?",
+      "relevant": [
+        {"document_id": "doc-09", "file": "otel_tracing.pdf", "page": 1, "passage_id": "otel_tracing.pdf:1:1", "relevance": 3},
+        {"document_id": "doc-09", "file": "otel_tracing.pdf", "page": 3, "passage_id": "otel_tracing.pdf:3:1", "relevance": 0}
+      ]
+    },
+    {
+      "query_id": "q-17",
+      "category": "exact_terminology",
+      "query": "Which SQLSTATE error does Serializable Snapshot Isolation raise for write skew?",
+      "relevant": [
+        {"document_id": "doc-11", "file": "mvcc_isolation.pdf", "page": 3, "passage_id": "mvcc_isolation.pdf:3:1", "relevance": 3},
+        {"document_id": "doc-11", "file": "mvcc_isolation.pdf", "page": 1, "passage_id": "mvcc_isolation.pdf:1:2", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-18",
+      "category": "exact_terminology",
+      "query": "How does PEFT merge_and_unload() calculate the final linear weight?",
+      "relevant": [
+        {"document_id": "doc-14", "file": "lora_finetuning.pdf", "page": 3, "passage_id": "lora_finetuning.pdf:3:1", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-19",
+      "category": "exact_terminology",
+      "query": "What HTTP status code does 0-RTT return for disallowed POST requests?",
+      "relevant": [
+        {"document_id": "doc-17", "file": "tls_session_tickets.pdf", "page": 2, "passage_id": "tls_session_tickets.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-17", "file": "tls_session_tickets.pdf", "page": 1, "passage_id": "tls_session_tickets.pdf:1:2", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-20",
+      "category": "exact_terminology",
+      "query": "Which gRPC status code and HTTP/2 flow frame handle overload backpressure?",
+      "relevant": [
+        {"document_id": "doc-18", "file": "grpc_backpressure.pdf", "page": 1, "passage_id": "grpc_backpressure.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-18", "file": "grpc_backpressure.pdf", "page": 1, "passage_id": "grpc_backpressure.pdf:1:1", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-21",
+      "category": "long_explanatory",
+      "query": "How does greedy traversal descend through layers during an HNSW search?",
+      "relevant": [
+        {"document_id": "doc-01", "file": "hnsw_indexing.pdf", "page": 2, "passage_id": "hnsw_indexing.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-01", "file": "hnsw_indexing.pdf", "page": 1, "passage_id": "hnsw_indexing.pdf:1:1", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-22",
+      "category": "long_explanatory",
+      "query": "How does ReadIndex deliver linearizable reads without writing dummy log entries?",
+      "relevant": [
+        {"document_id": "doc-03", "file": "raft_consensus.pdf", "page": 2, "passage_id": "raft_consensus.pdf:2:2", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-23",
+      "category": "long_explanatory",
+      "query": "How does database crash recovery replay log records after power loss?",
+      "relevant": [
+        {"document_id": "doc-04", "file": "wal_durability.pdf", "page": 2, "passage_id": "wal_durability.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-04", "file": "wal_durability.pdf", "page": 1, "passage_id": "wal_durability.pdf:1:1", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-24",
+      "category": "long_explanatory",
+      "query": "How does leveled compaction control read amplification across SSTable tiers?",
+      "relevant": [
+        {"document_id": "doc-12", "file": "lsm_compaction.pdf", "page": 2, "passage_id": "lsm_compaction.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-12", "file": "lsm_compaction.pdf", "page": 1, "passage_id": "lsm_compaction.pdf:1:1", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-25",
+      "category": "long_explanatory",
+      "query": "Why does tail-based trace sampling buffer spans before deciding what to keep?",
+      "relevant": [
+        {"document_id": "doc-09", "file": "otel_tracing.pdf", "page": 2, "passage_id": "otel_tracing.pdf:2:1", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-26",
+      "category": "long_explanatory",
+      "query": "How does the Linux kernel verifier guarantee an attached bytecode probe cannot crash the OS?",
+      "relevant": [
+        {"document_id": "doc-19", "file": "ebpf_observability.pdf", "page": 1, "passage_id": "ebpf_observability.pdf:1:2", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-27",
+      "category": "conceptual_semantic",
+      "query": "How do systems avoid blocking worker threads when a downstream dependency slows down or cascades failures?",
+      "relevant": [
+        {"document_id": "doc-06", "file": "circuit_breaker.pdf", "page": 2, "passage_id": "circuit_breaker.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-06", "file": "circuit_breaker.pdf", "page": 1, "passage_id": "circuit_breaker.pdf:1:1", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-28",
+      "category": "conceptual_semantic",
+      "query": "Why can mobile apps not safely ship permanent client secrets to obtain login tokens?",
+      "relevant": [
+        {"document_id": "doc-07", "file": "oidc_pkce.pdf", "page": 2, "passage_id": "oidc_pkce.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-07", "file": "oidc_pkce.pdf", "page": 1, "passage_id": "oidc_pkce.pdf:1:1", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-29",
+      "category": "conceptual_semantic",
+      "query": "Why is implicit network trust dangerous inside a shared container cluster?",
+      "relevant": [
+        {"document_id": "doc-08", "file": "mtls_zero_trust.pdf", "page": 2, "passage_id": "mtls_zero_trust.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-08", "file": "mtls_zero_trust.pdf", "page": 1, "passage_id": "mtls_zero_trust.pdf:1:2", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-30",
+      "category": "conceptual_semantic",
+      "query": "How do long analytical database queries read consistent data without stalling live writers?",
+      "relevant": [
+        {"document_id": "doc-11", "file": "mvcc_isolation.pdf", "page": 2, "passage_id": "mvcc_isolation.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-11", "file": "mvcc_isolation.pdf", "page": 1, "passage_id": "mvcc_isolation.pdf:1:1", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-31",
+      "category": "conceptual_semantic",
+      "query": "How can models handle newly invented technical words without running out of embedding memory?",
+      "relevant": [
+        {"document_id": "doc-13", "file": "bpe_tokenization.pdf", "page": 2, "passage_id": "bpe_tokenization.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-13", "file": "bpe_tokenization.pdf", "page": 1, "passage_id": "bpe_tokenization.pdf:1:2", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-32",
+      "category": "conceptual_semantic",
+      "query": "Why does combining scores via rank order avoid fragile threshold tuning across retrievers?",
+      "relevant": [
+        {"document_id": "doc-16", "file": "rrf_fusion.pdf", "page": 2, "passage_id": "rrf_fusion.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-16", "file": "rrf_fusion.pdf", "page": 1, "passage_id": "rrf_fusion.pdf:1:1", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-33",
+      "category": "conceptual_semantic",
+      "query": "How can latency and network metadata be captured across different languages without adding SDKs to every binary?",
+      "relevant": [
+        {"document_id": "doc-19", "file": "ebpf_observability.pdf", "page": 2, "passage_id": "ebpf_observability.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-19", "file": "ebpf_observability.pdf", "page": 1, "passage_id": "ebpf_observability.pdf:1:1", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-34",
+      "category": "related_concept",
+      "query": "How does compressing vector dimensions compare to coarse clustering for billion-scale memory reduction?",
+      "relevant": [
+        {"document_id": "doc-02", "file": "ivf_quantization.pdf", "page": 2, "passage_id": "ivf_quantization.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-02", "file": "ivf_quantization.pdf", "page": 1, "passage_id": "ivf_quantization.pdf:1:2", "relevance": 2},
+        {"document_id": "doc-01", "file": "hnsw_indexing.pdf", "page": 3, "passage_id": "hnsw_indexing.pdf:3:1", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-35",
+      "category": "related_concept",
+      "query": "Why do distributed services combine batching disk flushes with append-only storage structures for SSD speed?",
+      "relevant": [
+        {"document_id": "doc-04", "file": "wal_durability.pdf", "page": 2, "passage_id": "wal_durability.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-12", "file": "lsm_compaction.pdf", "page": 2, "passage_id": "lsm_compaction.pdf:2:2", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-36",
+      "category": "related_concept",
+      "query": "Why must cluster tail quantiles be computed from additive buckets rather than client summaries?",
+      "relevant": [
+        {"document_id": "doc-10", "file": "prometheus_histograms.pdf", "page": 2, "passage_id": "prometheus_histograms.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-10", "file": "prometheus_histograms.pdf", "page": 2, "passage_id": "prometheus_histograms.pdf:2:2", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-37",
+      "category": "related_concept",
+      "query": "How do saturation functions and length penalties stop boilerplate keyword stuffing in lexical search?",
+      "relevant": [
+        {"document_id": "doc-15", "file": "bm25_okapi.pdf", "page": 2, "passage_id": "bm25_okapi.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-15", "file": "bm25_okapi.pdf", "page": 2, "passage_id": "bm25_okapi.pdf:2:2", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-38",
+      "category": "related_concept",
+      "query": "How does packet loss on a shared TCP socket create stalls across multiplexed RPC streams?",
+      "relevant": [
+        {"document_id": "doc-18", "file": "grpc_backpressure.pdf", "page": 2, "passage_id": "grpc_backpressure.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-18", "file": "grpc_backpressure.pdf", "page": 2, "passage_id": "grpc_backpressure.pdf:2:2", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-39",
+      "category": "related_concept",
+      "query": "What is the difference between planned node drains and sudden hardware crashes for replica budgets?",
+      "relevant": [
+        {"document_id": "doc-20", "file": "k8s_pdb_eviction.pdf", "page": 2, "passage_id": "k8s_pdb_eviction.pdf:2:2", "relevance": 3},
+        {"document_id": "doc-20", "file": "k8s_pdb_eviction.pdf", "page": 1, "passage_id": "k8s_pdb_eviction.pdf:1:1", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-40",
+      "category": "numerical_fact",
+      "query": "What are the baseline HNSW values for M, efConstruction, and efSearch?",
+      "relevant": [
+        {"document_id": "doc-01", "file": "hnsw_indexing.pdf", "page": 1, "passage_id": "hnsw_indexing.pdf:1:2", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-41",
+      "category": "numerical_fact",
+      "query": "What election timeout range and heartbeat interval do Raft clusters use?",
+      "relevant": [
+        {"document_id": "doc-03", "file": "raft_consensus.pdf", "page": 1, "passage_id": "raft_consensus.pdf:1:2", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-42",
+      "category": "numerical_fact",
+      "query": "What burst capacity and refill rate does gateway tier Gold configure?",
+      "relevant": [
+        {"document_id": "doc-05", "file": "token_bucket_ratelimit.pdf", "page": 1, "passage_id": "token_bucket_ratelimit.pdf:1:2", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-43",
+      "category": "numerical_fact",
+      "query": "What length bounds does RFC 7636 require for an OAuth code_verifier?",
+      "relevant": [
+        {"document_id": "doc-07", "file": "oidc_pkce.pdf", "page": 2, "passage_id": "oidc_pkce.pdf:2:1", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-44",
+      "category": "numerical_fact",
+      "query": "How many bits per key does a 1 percent false-positive Bloom filter need in LSM tables?",
+      "relevant": [
+        {"document_id": "doc-12", "file": "lsm_compaction.pdf", "page": 1, "passage_id": "lsm_compaction.pdf:1:2", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-45",
+      "category": "numerical_fact",
+      "query": "What rotation interval and lifetime limit apply to TLS session tickets?",
+      "relevant": [
+        {"document_id": "doc-17", "file": "tls_session_tickets.pdf", "page": 2, "passage_id": "tls_session_tickets.pdf:2:1", "relevance": 3}
+      ]
+    },
+    {
+      "query_id": "q-46",
+      "category": "multi_passage_synthesis",
+      "query": "How do hybrid retrieval and BM25 length normalization work together to combine exact and semantic evidence?",
+      "relevant": [
+        {"document_id": "doc-16", "file": "rrf_fusion.pdf", "page": 2, "passage_id": "rrf_fusion.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-15", "file": "bm25_okapi.pdf", "page": 1, "passage_id": "bm25_okapi.pdf:1:1", "relevance": 2},
+        {"document_id": "doc-16", "file": "rrf_fusion.pdf", "page": 1, "passage_id": "rrf_fusion.pdf:1:2", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-47",
+      "category": "multi_passage_synthesis",
+      "query": "What security controls protect TLS session tickets and internal service-to-service mesh traffic?",
+      "relevant": [
+        {"document_id": "doc-17", "file": "tls_session_tickets.pdf", "page": 1, "passage_id": "tls_session_tickets.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-08", "file": "mtls_zero_trust.pdf", "page": 1, "passage_id": "mtls_zero_trust.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-08", "file": "mtls_zero_trust.pdf", "page": 2, "passage_id": "mtls_zero_trust.pdf:2:1", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-48",
+      "category": "multi_passage_synthesis",
+      "query": "How do API gateways shed traffic with HTTP 429 rate limits and circuit breakers during overload?",
+      "relevant": [
+        {"document_id": "doc-05", "file": "token_bucket_ratelimit.pdf", "page": 2, "passage_id": "token_bucket_ratelimit.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-06", "file": "circuit_breaker.pdf", "page": 1, "passage_id": "circuit_breaker.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-06", "file": "circuit_breaker.pdf", "page": 2, "passage_id": "circuit_breaker.pdf:2:2", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-49",
+      "category": "multi_passage_synthesis",
+      "query": "Which parameters govern LoRA adapter training and BPE vocabulary size in LLM customization?",
+      "relevant": [
+        {"document_id": "doc-14", "file": "lora_finetuning.pdf", "page": 1, "passage_id": "lora_finetuning.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-13", "file": "bpe_tokenization.pdf", "page": 1, "passage_id": "bpe_tokenization.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-14", "file": "lora_finetuning.pdf", "page": 2, "passage_id": "lora_finetuning.pdf:2:2", "relevance": 1}
+      ]
+    },
+    {
+      "query_id": "q-50",
+      "category": "multi_passage_synthesis",
+      "query": "How do write-ahead logs, MVCC vacuuming, and LSM compaction keep database writes durable and clean?",
+      "relevant": [
+        {"document_id": "doc-04", "file": "wal_durability.pdf", "page": 1, "passage_id": "wal_durability.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-11", "file": "mvcc_isolation.pdf", "page": 2, "passage_id": "mvcc_isolation.pdf:2:1", "relevance": 2},
+        {"document_id": "doc-12", "file": "lsm_compaction.pdf", "page": 2, "passage_id": "lsm_compaction.pdf:2:2", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-51",
+      "category": "multi_passage_synthesis",
+      "query": "How do OpenTelemetry sampling, Prometheus native histograms, and eBPF ring buffers measure production latency?",
+      "relevant": [
+        {"document_id": "doc-09", "file": "otel_tracing.pdf", "page": 1, "passage_id": "otel_tracing.pdf:1:2", "relevance": 3},
+        {"document_id": "doc-10", "file": "prometheus_histograms.pdf", "page": 1, "passage_id": "prometheus_histograms.pdf:1:1", "relevance": 2},
+        {"document_id": "doc-19", "file": "ebpf_observability.pdf", "page": 2, "passage_id": "ebpf_observability.pdf:2:1", "relevance": 2}
+      ]
+    },
+    {
+      "query_id": "q-52",
+      "category": "multi_passage_synthesis",
+      "query": "How do Kubernetes graceful drains and HTTP/2 flow control protect rolling upgrades?",
+      "relevant": [
+        {"document_id": "doc-20", "file": "k8s_pdb_eviction.pdf", "page": 2, "passage_id": "k8s_pdb_eviction.pdf:2:1", "relevance": 3},
+        {"document_id": "doc-20", "file": "k8s_pdb_eviction.pdf", "page": 1, "passage_id": "k8s_pdb_eviction.pdf:1:2", "relevance": 2},
+        {"document_id": "doc-18", "file": "grpc_backpressure.pdf", "page": 1, "passage_id": "grpc_backpressure.pdf:1:1", "relevance": 1}
+      ]
+    }
+  ]
+}

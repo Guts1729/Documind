@@ -1,0 +1,78 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MODEL_NAME: ${MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
+      HF_HOME: /models
+      MODEL_CACHE_DIR: /models
+      DOCUMIND_DATA_DIR: ${DOCUMIND_DATA_DIR:-/data}
+      TTL_PERSIST_INTERVAL_SECONDS: ${TTL_PERSIST_INTERVAL_SECONDS:-30}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+      MAX_PDF_PAGES: ${MAX_PDF_PAGES:-500}
+      CHUNK_WORDS: ${CHUNK_WORDS:-180}
+      CHUNK_OVERLAP_WORDS: ${CHUNK_OVERLAP_WORDS:-40}
+      COLLECTION_TTL_SECONDS: ${COLLECTION_TTL_SECONDS:-3600}
+      MAX_COLLECTIONS: ${MAX_COLLECTIONS:-100}
+      MAX_COLLECTION_BYTES: ${MAX_COLLECTION_BYTES:-104857600}
+      MAX_UPLOAD_FILES: ${MAX_UPLOAD_FILES:-20}
+      MAX_DOCUMENTS_PER_COLLECTION: ${MAX_DOCUMENTS_PER_COLLECTION:-50}
+      MAX_JSON_BODY_BYTES: ${MAX_JSON_BODY_BYTES:-1048576}
+      BM25_K1: ${BM25_K1:-1.5}
+      BM25_B: ${BM25_B:-0.75}
+      RRF_K: ${RRF_K:-60}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      API_PREFIX: ${API_PREFIX:-/api/v1}
+    ports:
+      - "8000:8000"
+    volumes:
+      - model-cache:/models
+      - documind-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import os, urllib.request; p = os.getenv('API_PREFIX', '/api/v1').rstrip('/'); urllib.request.urlopen(f'http://127.0.0.1:8000{p}/health/live', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - documind
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      BACKEND_URL: http://backend:8000
+      API_PREFIX: ${API_PREFIX:-/api/v1}
+      REQUEST_TIMEOUT_SECONDS: ${REQUEST_TIMEOUT_SECONDS:-60}
+      MODEL_NAME: ${MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+      MAX_PDF_PAGES: ${MAX_PDF_PAGES:-500}
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - documind
+
+volumes:
+  model-cache:
+  documind-data:
+
+networks:
+  documind:
+    driver: bridge

@@ -1,0 +1,27 @@
+{
+  "dataset_name": "documind-phase6-benchmark",
+  "dataset_version": "1.0.0",
+  "created_at": "2026-12-17",
+  "seed": 42,
+  "provenance": {
+    "source_type": "manually_authored_synthetic_corpus",
+    "labeling_method": "author_time_independent_specification",
+    "notes": "All 20 documents, 108 passages, and 52 graded queries were authored directly from technical specifications prior to executing any DocuMind retrieval method. No labels were bootstrapped from retriever outputs."
+  },
+  "relevance_scale": {
+    "0": "Not relevant (includes intentional keyword-overlapping distractors)",
+    "1": "Marginally relevant (background context or partial secondary mention)",
+    "2": "Relevant (addresses the core question or provides supporting component)",
+    "3": "Highly relevant (direct, complete primary evidence for the query)"
+  },
+  "categories": [
+    "technical_definition",
+    "acronym_expansion",
+    "exact_terminology",
+    "long_explanatory",
+    "conceptual_semantic",
+    "related_concept",
+    "numerical_fact",
+    "multi_passage_synthesis"
+  ]
+}
